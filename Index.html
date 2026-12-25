@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0e16">
+
+<title>Saxe Engine Documentation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0c0e16;
+    color: #f1f1f5;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #211746, #101321);
+    border-bottom: 1px solid #30294d;
+}
+
+header h1 {
+    font-size: 45px;
+    margin: 0;
+    color: #b49aff;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #aaa7bd;
+}
+
+.language {
+    margin-top: 20px;
+}
+
+button {
+    padding: 11px 20px;
+    margin: 4px;
+    border: 1px solid #8066c9;
+    border-radius: 8px;
+    background: #211b36;
+    color: white;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #49347b;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 30px 18px;
+}
+
+section {
+    background: #151925;
+    border: 1px solid #292f42;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+h2 {
+    color: #b49aff;
+    border-bottom: 1px solid #343044;
+    padding-bottom: 9px;
+}
+
+h3 {
+    color: #d4c6ff;
+}
+
+p, li {
+    color: #c5c8d4;
+}
+
+ul, ol {
+    padding-left: 25px;
+}
+
+pre {
+    background: #090b12;
+    padding: 18px;
+    border-radius: 9px;
+    overflow-x: auto;
+    border: 1px solid #30364a;
+}
+
+code {
+    color: #bba7ff;
+    font-family: Consolas, monospace;
+}
+
+.hidden {
+    display: none;
+}
+
+.badge {
+    display: inline-block;
+    background: #183c2b;
+    color: #83e6ad;
+    border: 1px solid #286344;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.note {
+    background: #201b35;
+    border-left: 3px solid #9b7bff;
+    padding: 13px;
+    border-radius: 5px;
+    color: #d5c9ff;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #777d90;
+    border-top: 1px solid #292f42;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 34px;
+    }
+
+    section {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>SAXE ENGINE</h1>
+
+<p id="subtitle">
+Documentação oficial do Saxe Engine
+</p>
+
+<div class="language">
+
+<button onclick="setLanguage('pt')">
+🇧🇷 Português
+</button>
+
+<button onclick="setLanguage('en')">
+🇺🇸 English
+</button>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<!-- PORTUGUÊS -->
+
+<div id="pt">
+
+<section>
+
+<h2>1. Sobre o Saxe Engine</h2>
+
+<p>
+O Saxe Engine é um engine de jogo baseado em HaxeFlixel,
+desenvolvido com foco em Friday Night Funkin'.
+</p>
+
+<p>
+O projeto possui sistemas próprios para gameplay,
+personagens, cenários, músicas, charts, eventos,
+menus e modificações.
+</p>
+
+<p>
+O objetivo é oferecer uma experiência personalizável
+para jogadores e desenvolvedores.
+</p>
+
+</section>
+
+<section>
+
+<h2>2. Tecnologias</h2>
+
+<ul>
+<li><b>Haxe:</b> Linguagem principal do projeto.</li>
+<li><b>HaxeFlixel:</b> Framework de desenvolvimento de jogos.</li>
+<li><b>OpenFL:</b> Framework multimídia.</li>
+<li><b>Lime:</b> Sistema de compilação e suporte às plataformas.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>3. Estrutura de dados</h2>
+
+<p>
+Os dados do jogo são organizados em diferentes diretórios
+dentro da pasta assets.
+</p>
+
+<pre><code>assets/
+├── data/
+│   ├── charts/
+│   ├── songs/
+│   ├── weeks/
+│   ├── characters/
+│   └── events/
+├── images/
+├── sound/
+└── stages/</code></pre>
+
+</section>
+
+<section>
+
+<h2>4. Músicas e Charts</h2>
+
+<p>
+O sistema Song é responsável pelo carregamento das músicas
+e seus respectivos charts.
+</p>
+
+<h3>Recursos dos charts</h3>
+
+<ul>
+<li>Notas normais.</li>
+<li>Sustain Notes.</li>
+<li>Lane e tempo das notas.</li>
+<li>Must Press.</li>
+<li>Tipos de notas.</li>
+<li>BPM e mudanças de BPM.</li>
+<li>Eventos.</li>
+<li>Informações do Stage.</li>
+</ul>
+
+<h3>Caminhos</h3>
+
+<pre><code>assets/data/charts/
+assets/data/songs/</code></pre>
+
+<p>
+Os dados são processados pelo sistema de carregamento
+de músicas do engine.
+</p>
+
+</section>
+
+<section>
+
+<h2>5. Weeks</h2>
+
+<p>
+As weeks são carregadas pelo sistema SaxeWeek.
+Cada week possui seu próprio arquivo JSON.
+</p>
+
+<h3>Configurações disponíveis</h3>
+
+<ul>
+<li>ID e nome.</li>
+<li>Story Name.</li>
+<li>Week Background.</li>
+<li>Songs.</li>
+<li>Characters.</li>
+<li>Difficulties.</li>
+<li>Default Difficulty.</li>
+<li>Story Mode.</li>
+<li>Freeplay.</li>
+<li>Unlock After.</li>
+</ul>
+
+<pre><code>assets/data/weeks/</code></pre>
+
+<p>
+O sistema permite organizar diferentes semanas
+e suas músicas de maneira independente.
+</p>
+
+</section>
+
+<section>
+
+<h2>6. Personagens</h2>
+
+<p>
+Os personagens utilizam arquivos character.json
+para definir suas configurações e animações.
+</p>
+
+<pre><code>assets/data/characters/
+└── boyfriend/
+    ├── character.json
+    └── arquivos do personagem</code></pre>
+
+<h3>Configurações</h3>
+
+<ul>
+<li>Imagem do personagem.</li>
+<li>Escala.</li>
+<li>FlipX.</li>
+<li>Antialiasing.</li>
+<li>Posição do personagem.</li>
+<li>Posição da câmera.</li>
+<li>Animações.</li>
+<li>Prefixos.</li>
+<li>FPS.</li>
+<li>Loop.</li>
+<li>Offsets.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>7. Stages</h2>
+
+<p>
+Os cenários são configurados através de stage.json.
+O StageManager é responsável pelo carregamento dos cenários.
+</p>
+
+<pre><code>assets/stages/
+└── nome-do-stage/
+    └── stage.json</code></pre>
+
+<h3>Recursos</h3>
+
+<ul>
+<li>Posições dos personagens.</li>
+<li>Configurações do cenário.</li>
+<li>Sprites.</li>
+<li>Shaders compatíveis.</li>
+<li>Elementos visuais.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>8. Sistema de Eventos</h2>
+
+<p>
+O Saxe Engine possui um sistema de eventos que permite
+executar ações durante as músicas.
+</p>
+
+<h3>Exemplos de eventos</h3>
+
+<ul>
+<li>Set Cam Zoom.</li>
+<li>Change Character.</li>
+<li>Flash Camera.</li>
+<li>Toggle Trail.</li>
+<li>Goodbye HUD.</li>
+<li>Play Animation.</li>
+<li>Opponent Fade.</li>
+<li>Fade Screen.</li>
+</ul>
+
+<p>
+O EventParser interpreta os dados dos eventos,
+enquanto o EventLoader executa as ações correspondentes.
+</p>
+
+</section>
+
+<section>
+
+<h2>9. Sistema de Mods</h2>
+
+<span class="badge">PRONTO E FUNCIONAL</span>
+
+<p>
+O Saxe Engine possui um sistema integrado de mods externos.
+Ele permite carregar modificações sem precisar alterar
+diretamente os arquivos originais do engine.
+</p>
+
+<h3>Estrutura básica</h3>
+
+<pre><code>SaxeMods/
+└── MyMod/
+    └── mod.json</code></pre>
+
+<h3>Recursos</h3>
+
+<ul>
+<li>Detecção de mods instalados.</li>
+<li>Carregamento de informações.</li>
+<li>Ativação e desativação de mods.</li>
+<li>Identificação através de mod.json.</li>
+<li>Leitura de conteúdo externo.</li>
+<li>Integração com o sistema de mods.</li>
+</ul>
+
+<p>
+Os mods são armazenados externamente,
+separados dos arquivos internos do jogo.
+</p>
+
+<p>
+O sistema utiliza o diretório SaxeMods para localizar
+os mods disponíveis.
+</p>
+
+</section>
+
+<section>
+
+<h2>10. Menus</h2>
+
+<p>
+O Saxe Engine possui menus personalizados para navegar
+pelos modos de jogo e pelas configurações.
+</p>
+
+<ul>
+<li>Main Menu.</li>
+<li>Story Mode.</li>
+<li>Freeplay.</li>
+<li>Options.</li>
+</ul>
+
+<p>
+O Freeplay permite selecionar músicas e dificuldades.
+O sistema também possui suporte a controles virtuais
+para dispositivos móveis.
+</p>
+
+</section>
+
+<section>
+
+<h2>11. Gameplay</h2>
+
+<p>
+O sistema de gameplay controla a execução das músicas,
+as notas, os personagens e a interface durante uma partida.
+</p>
+
+<h3>Recursos</h3>
+
+<ul>
+<li>Spawn de notas.</li>
+<li>Pooling de objetos.</li>
+<li>Sustain Notes.</li>
+<li>Receptors.</li>
+<li>Downscroll.</li>
+<li>Middle Scroll.</li>
+<li>Botplay.</li>
+<li>Countdown.</li>
+<li>HUD.</li>
+<li>Camera Follow.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>12. Compilação</h2>
+
+<p>
+O projeto utiliza Lime para iniciar os processos
+de compilação.
+</p>
+
+<h3>Android</h3>
+
+<pre><code>lime build android</code></pre>
+
+<p>
+É necessário ter Haxe, HaxeFlixel, Lime e os componentes
+do Android SDK/NDK configurados.
+</p>
+
+</section>
+
+<section>
+
+<h2>13. Modificação do Engine</h2>
+
+<p>
+Desenvolvedores podem modificar o Saxe Engine
+através do seu código-fonte Haxe.
+</p>
+
+<h3>Exemplos de modificações</h3>
+
+<ul>
+<li>Criar novos sistemas.</li>
+<li>Modificar menus.</li>
+<li>Adicionar funcionalidades de gameplay.</li>
+<li>Alterar o sistema de notas.</li>
+<li>Modificar personagens.</li>
+<li>Adicionar novos eventos.</li>
+<li>Criar shaders.</li>
+<li>Modificar stages.</li>
+<li>Melhorar a performance.</li>
+</ul>
+
+<p>
+As modificações devem respeitar a arquitetura
+e as dependências do projeto.
+</p>
+
+</section>
+
+<section>
+
+<h2>14. Plataformas</h2>
+
+<p>
+O projeto tem como objetivo oferecer suporte
+a diferentes plataformas.
+</p>
+
+<ul>
+<li>Windows.</li>
+<li>Android.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>15. Documentação</h2>
+
+<p>
+Esta documentação apresenta os principais sistemas
+e conceitos do Saxe Engine.
+</p>
+
+<p>
+Para informações técnicas exatas sobre funções,
+parâmetros e formatos JSON, consulte as classes
+e os arquivos de configuração da versão do engine.
+</p>
+
+</section>
+
+</div>
+
+<!-- ENGLISH -->
+
+<div id="en" class="hidden">
+
+<section>
+
+<h2>1. About Saxe Engine</h2>
+
+<p>
+Saxe Engine is a game engine based on HaxeFlixel,
+developed with a focus on Friday Night Funkin'.
+</p>
+
+<p>
+The project features custom systems for gameplay,
+characters, stages, songs, charts, events,
+menus and modifications.
+</p>
+
+<p>
+Its goal is to provide a customizable experience
+for players and developers.
+</p>
+
+</section>
+
+<section>
+
+<h2>2. Technologies</h2>
+
+<ul>
+<li><b>Haxe:</b> Main programming language.</li>
+<li><b>HaxeFlixel:</b> Game development framework.</li>
+<li><b>OpenFL:</b> Multimedia framework.</li>
+<li><b>Lime:</b> Build system and platform support.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>3. Data Structure</h2>
+
+<p>
+Game data is organized into different directories
+inside the assets folder.
+</p>
+
+<pre><code>assets/
+├── data/
+│   ├── charts/
+│   ├── songs/
+│   ├── weeks/
+│   ├── characters/
+│   └── events/
+├── images/
+├── sound/
+└── stages/</code></pre>
+
+</section>
+
+<section>
+
+<h2>4. Songs and Charts</h2>
+
+<p>
+The Song system handles song loading
+and their respective charts.
+</p>
+
+<h3>Chart Features</h3>
+
+<ul>
+<li>Normal Notes.</li>
+<li>Sustain Notes.</li>
+<li>Note Lane and Timing.</li>
+<li>Must Press.</li>
+<li>Note Types.</li>
+<li>BPM and BPM Changes.</li>
+<li>Events.</li>
+<li>Stage Information.</li>
+</ul>
+
+<h3>Paths</h3>
+
+<pre><code>assets/data/charts/
+assets/data/songs/</code></pre>
+
+</section>
+
+<section>
+
+<h2>5. Weeks</h2>
+
+<p>
+Weeks are loaded by the SaxeWeek system.
+Each week has its own JSON file.
+</p>
+
+<h3>Available Settings</h3>
+
+<ul>
+<li>ID and Name.</li>
+<li>Story Name.</li>
+<li>Week Background.</li>
+<li>Songs.</li>
+<li>Characters.</li>
+<li>Difficulties.</li>
+<li>Default Difficulty.</li>
+<li>Story Mode.</li>
+<li>Freeplay.</li>
+<li>Unlock After.</li>
+</ul>
+
+<pre><code>assets/data/weeks/</code></pre>
+
+<p>
+The system allows different weeks and their songs
+to be organized independently.
+</p>
+
+</section>
+
+<section>
+
+<h2>6. Characters</h2>
+
+<p>
+Characters use character.json files
+to define their configurations and animations.
+</p>
+
+<pre><code>assets/data/characters/
+└── boyfriend/
+    ├── character.json
+    └── character files</code></pre>
+
+<h3>Configurations</h3>
+
+<ul>
+<li>Character Image.</li>
+<li>Scale.</li>
+<li>FlipX.</li>
+<li>Antialiasing.</li>
+<li>Character Position.</li>
+<li>Camera Position.</li>
+<li>Animations.</li>
+<li>Prefixes.</li>
+<li>FPS.</li>
+<li>Loop.</li>
+<li>Offsets.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>7. Stages</h2>
+
+<p>
+Stages are configured through stage.json.
+StageManager handles stage loading.
+</p>
+
+<pre><code>assets/stages/
+└── stage-name/
+    └── stage.json</code></pre>
+
+<h3>Features</h3>
+
+<ul>
+<li>Character Positions.</li>
+<li>Stage Configuration.</li>
+<li>Sprites.</li>
+<li>Compatible Shaders.</li>
+<li>Visual Elements.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>8. Event System</h2>
+
+<p>
+Saxe Engine features an event system that allows
+actions to be executed during songs.
+</p>
+
+<h3>Event Examples</h3>
+
+<ul>
+<li>Set Cam Zoom.</li>
+<li>Change Character.</li>
+<li>Flash Camera.</li>
+<li>Toggle Trail.</li>
+<li>Goodbye HUD.</li>
+<li>Play Animation.</li>
+<li>Opponent Fade.</li>
+<li>Fade Screen.</li>
+</ul>
+
+<p>
+EventParser reads event data,
+while EventLoader executes the corresponding actions.
+</p>
+
+</section>
+
+<section>
+
+<h2>9. Mod System</h2>
+
+<span class="badge">READY AND FUNCTIONAL</span>
+
+<p>
+Saxe Engine features an integrated external mod system.
+It allows modifications to be loaded without directly
+changing the engine's original files.
+</p>
+
+<h3>Basic Structure</h3>
+
+<pre><code>SaxeMods/
+└── MyMod/
+    └── mod.json</code></pre>
+
+<h3>Features</h3>
+
+<ul>
+<li>Installed Mod Detection.</li>
+<li>Mod Information Loading.</li>
+<li>Mod Enabling and Disabling.</li>
+<li>Identification through mod.json.</li>
+<li>External Content Reading.</li>
+<li>Integration with the Mod System.</li>
+</ul>
+
+<p>
+Mods are stored externally,
+separately from the game's internal files.
+</p>
+
+<p>
+The system uses the SaxeMods directory
+to locate available mods.
+</p>
+
+</section>
+
+<section>
+
+<h2>10. Menus</h2>
+
+<p>
+Saxe Engine features custom menus for navigating
+game modes and settings.
+</p>
+
+<ul>
+<li>Main Menu.</li>
+<li>Story Mode.</li>
+<li>Freeplay.</li>
+<li>Options.</li>
+</ul>
+
+<p>
+Freeplay allows players to select songs and difficulties.
+The engine also supports virtual controls
+for mobile devices.
+</p>
+
+</section>
+
+<section>
+
+<h2>11. Gameplay</h2>
+
+<p>
+The gameplay system handles song execution,
+notes, characters and the interface during gameplay.
+</p>
+
+<h3>Features</h3>
+
+<ul>
+<li>Note Spawning.</li>
+<li>Object Pooling.</li>
+<li>Sustain Notes.</li>
+<li>Receptors.</li>
+<li>Downscroll.</li>
+<li>Middle Scroll.</li>
+<li>Botplay.</li>
+<li>Countdown.</li>
+<li>HUD.</li>
+<li>Camera Follow.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>12. Building</h2>
+
+<p>
+The project uses Lime to start the build process.
+</p>
+
+<h3>Android</h3>
+
+<pre><code>lime build android</code></pre>
+
+<p>
+Haxe, HaxeFlixel, Lime and the Android SDK/NDK
+components must be configured.
+</p>
+
+</section>
+
+<section>
+
+<h2>13. Engine Modification</h2>
+
+<p>
+Developers can modify Saxe Engine
+through its Haxe source code.
+</p>
+
+<h3>Modification Examples</h3>
+
+<ul>
+<li>Create new systems.</li>
+<li>Modify menus.</li>
+<li>Add gameplay features.</li>
+<li>Change the note system.</li>
+<li>Modify characters.</li>
+<li>Add new events.</li>
+<li>Create shaders.</li>
+<li>Modify stages.</li>
+<li>Improve performance.</li>
+</ul>
+
+<p>
+Modifications should respect the project's architecture
+and dependencies.
+</p>
+
+</section>
+
+<section>
+
+<h2>14. Platforms</h2>
+
+<p>
+The project aims to provide support
+for different platforms.
+</p>
+
+<ul>
+<li>Windows.</li>
+<li>Android.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>15. Documentation</h2>
+
+<p>
+This documentation introduces the main systems
+and concepts of Saxe Engine.
+</p>
+
+<p>
+For exact technical information about functions,
+parameters and JSON formats, consult the classes
+and configuration files in the engine version.
+</p>
+
+</section>
+
+</div>
+
+</div>
+
+<footer>
+Saxe Engine Documentation<br>
+HaxeFlixel Game Engine
+</footer>
+
+<script>
+
+function setLanguage(language) {
+
+    const pt = document.getElementById("pt");
+    const en = document.getElementById("en");
+
+    const subtitle =
+        document.getElementById("subtitle");
+
+    if (language === "en") {
+
+        pt.classList.add("hidden");
+        en.classList.remove("hidden");
+
+        subtitle.textContent =
+            "Official Saxe Engine Documentation";
+
+        document.documentElement.lang = "en";
+
+    } else {
+
+        en.classList.add("hidden");
+        pt.classList.remove("hidden");
+
+        subtitle.textContent =
+            "Documentação oficial do Saxe Engine";
+
+        document.documentElement.lang = "pt-BR";
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
